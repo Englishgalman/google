@@ -24,9 +24,9 @@ export function DeviceMap({ devices }: DeviceMapProps) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-muted">
         <div className="text-center p-4">
-          <h2 className="text-lg font-semibold">Google Maps API Key Missing</h2>
+          <h2 className="text-lg font-semibold">Отсутствует ключ API Google Карт</h2>
           <p className="text-muted-foreground max-w-md">
-            Please provide a Google Maps API key in your environment variables as NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to display the map.
+            Чтобы карта отображалась, укажите ключ API Google Карт в переменных окружения как NEXT_PUBLIC_GOOGLE_MAPS_API_KEY.
           </p>
         </div>
       </div>
