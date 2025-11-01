@@ -76,7 +76,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <SidebarTrigger asChild variant="ghost" size="icon" className="md:hidden h-8 w-8">
+          <SidebarTrigger variant="ghost" size="icon" className="md:hidden h-8 w-8">
             <PanelLeft />
           </SidebarTrigger>
           <Factory className="h-6 w-6 text-primary" />
