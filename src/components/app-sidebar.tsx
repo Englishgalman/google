@@ -10,6 +10,7 @@ import {
   LogOut,
   ChevronDown,
   Globe,
+  PanelLeft,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -91,7 +92,6 @@ export function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                href={item.href}
                 isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                 tooltip={item.label}
               >
