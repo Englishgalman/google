@@ -28,7 +28,10 @@ export default function PredictiveInsights({ device, sensorData }: PredictiveIns
                 deviceInfo: device,
                 recentReadings: sensorData.slice(-10) // Send last 10 readings
             };
-            const result = await getPredictiveInsights({ equipmentData: JSON.stringify(dataToAnalyze, null, 2) });
+            const result = await getPredictiveInsights({ 
+                equipmentData: JSON.stringify(dataToAnalyze, null, 2),
+                language: 'ru-RU' 
+            });
             setInsight(result.summary);
         } catch (e) {
             const errorMessage = "Не удалось сгенерировать аналитику. Пожалуйста, попробуйте еще раз."

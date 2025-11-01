@@ -18,6 +18,7 @@ const PredictiveInsightsInputSchema = z.object({
     .describe(
       'JSON string containing data about the equipment, including its status, performance metrics, and any recent issues.'
     ),
+  language: z.string().optional().describe('The language for the AI to respond in, e.g., "ru-RU".'),
 });
 export type PredictiveInsightsInput = z.infer<typeof PredictiveInsightsInputSchema>;
 
@@ -43,6 +44,8 @@ const predictiveInsightsPrompt = ai.definePrompt({
   prompt: `You are an AI assistant that analyzes equipment data to identify potential issues.
 
   Analyze the following equipment data and provide a summary of any potential problems or risks.
+  
+  Respond in the following language: {{{language}}}.
 
   Equipment Data: {{{equipmentData}}}
   `,
