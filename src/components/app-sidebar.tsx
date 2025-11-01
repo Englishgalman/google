@@ -60,7 +60,7 @@ function LanguageSwitcher() {
          <SelectTrigger className="hidden h-8 w-8 group-data-[collapsible=icon]:flex items-center justify-center">
              <Globe className="h-4 w-4" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent side="top">
           <SelectItem value="en">English</SelectItem>
           <SelectItem value="ru">Русский</SelectItem>
         </SelectContent>
