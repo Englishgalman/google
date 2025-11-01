@@ -111,6 +111,7 @@ export default function DashboardPage() {
                   <TableHead>Type</TableHead>
                   <TableHead className="text-right">Temperature</TableHead>
                   <TableHead className="text-right">Pressure</TableHead>
+                  <TableHead className="text-right">Humidity</TableHead>
                   <TableHead className="text-right">Last Update</TableHead>
                   <TableHead><span className="sr-only">Actions</span></TableHead>
                 </TableRow>
@@ -129,10 +130,16 @@ export default function DashboardPage() {
                       <Badge variant="outline">{device.type}</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      {device.lastReading.temperature?.toFixed(1) ?? 'N/A'} °C
+                      {device.lastReading.temperature?.toFixed(1) ?? 'N/A'}
+                      {device.lastReading.temperature ? ' °C' : ''}
                     </TableCell>
                     <TableCell className="text-right">
-                      {device.lastReading.pressure ?? 'N/A'} hPa
+                      {device.lastReading.pressure ?? 'N/A'}
+                      {device.lastReading.pressure ? ' hPa' : ''}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {device.lastReading.humidity?.toFixed(1) ?? 'N/A'}
+                      {device.lastReading.humidity ? ' %' : ''}
                     </TableCell>
                     <TableCell className="text-right">
                       {new Date(device.lastReading.timestamp).toLocaleTimeString()}

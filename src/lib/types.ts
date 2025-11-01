@@ -18,9 +18,9 @@ export type Device = {
 
 export type SensorDataPoint = {
   timestamp: number;
-  temperature: number;
-  pressure: number;
-  humidity: number;
+  temperature?: number;
+  pressure?: number;
+  humidity?: number;
 };
 
 export type Company = {

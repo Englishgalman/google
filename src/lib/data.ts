@@ -31,7 +31,6 @@ export const devices: Device[] = [
       timestamp: Date.now() - 1000 * 60 * 5,
       temperature: 12.5,
       pressure: 1015,
-      humidity: 88,
     },
   },
   {
@@ -69,7 +68,6 @@ export const devices: Device[] = [
     lastReading: {
       timestamp: Date.now() - 1000 * 60 * 1,
       temperature: 65.7,
-      pressure: 998,
       humidity: 40,
     },
   },
@@ -87,18 +85,29 @@ export const getDevicesByCompany = (companyId: string): Device[] => devices.filt
 export const generateSensorData = (deviceId: string, points: number = 50): SensorDataPoint[] => {
   const data: SensorDataPoint[] = [];
   const now = Date.now();
-  const baseTemp = 20 + Math.random() * 50;
-  const basePressure = 1000 + Math.random() * 20;
-  const baseHumidity = 40 + Math.random() * 30;
+  const device = getDeviceById(deviceId);
+  
+  // Base values from the device's last reading or random
+  const baseTemp = device?.lastReading.temperature ?? 20 + Math.random() * 50;
+  const basePressure = device?.lastReading.pressure ?? 1000 + Math.random() * 20;
+  const baseHumidity = device?.lastReading.humidity ?? 40 + Math.random() * 30;
 
   for (let i = 0; i < points; i++) {
     const timestamp = now - (points - i) * 1000 * 60 * 15; // Every 15 minutes
-    data.push({
-      timestamp,
-      temperature: parseFloat((baseTemp + (Math.random() - 0.5) * 5 + Math.sin(i / 10) * 3).toFixed(2)),
-      pressure: parseFloat((basePressure + (Math.random() - 0.5) * 3 + Math.cos(i / 15) * 2).toFixed(2)),
-      humidity: parseFloat((baseHumidity + (Math.random() - 0.5) * 10 + Math.sin(i / 5) * 5).toFixed(2)),
-    });
+    const point: SensorDataPoint = { timestamp };
+
+    // Conditionally add data based on what the device initially has
+    if (device?.lastReading.temperature !== undefined) {
+      point.temperature = parseFloat((baseTemp + (Math.random() - 0.5) * 5 + Math.sin(i / 10) * 3).toFixed(2));
+    }
+    if (device?.lastReading.pressure !== undefined) {
+      point.pressure = parseFloat((basePressure + (Math.random() - 0.5) * 3 + Math.cos(i / 15) * 2).toFixed(2));
+    }
+    if (device?.lastReading.humidity !== undefined) {
+      point.humidity = parseFloat((baseHumidity + (Math.random() - 0.5) * 10 + Math.sin(i / 5) * 5).toFixed(2));
+    }
+    
+    data.push(point);
   }
   return data;
 };

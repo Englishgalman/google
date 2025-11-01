@@ -1,14 +1,15 @@
 "use client"
 
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend } from "recharts"
 import { ChartTooltipContent, ChartContainer, ChartConfig } from "@/components/ui/chart"
 import type { SensorDataPoint } from "@/lib/types"
+import { useMemo } from "react";
 
 interface DeviceChartsProps {
     data: SensorDataPoint[]
 }
 
-const chartConfig = {
+const chartConfigBase = {
   temperature: {
     label: "Temp (°C)",
     color: "hsl(var(--chart-1))",
@@ -17,14 +18,36 @@ const chartConfig = {
     label: "Pressure (hPa)",
     color: "hsl(var(--chart-2))",
   },
+  humidity: {
+    label: "Humidity (%)",
+    color: "hsl(var(--chart-3))",
+  },
 } satisfies ChartConfig
 
 export default function DeviceCharts({ data }: DeviceChartsProps) {
     const chartData = data.map(d => ({
         time: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit'}),
         temperature: d.temperature,
-        pressure: d.pressure
+        pressure: d.pressure,
+        humidity: d.humidity
     }));
+
+    const availableMetrics = useMemo(() => {
+        const metrics: (keyof typeof chartConfigBase)[] = [];
+        if (data.some(d => d.temperature !== undefined)) metrics.push('temperature');
+        if (data.some(d => d.pressure !== undefined)) metrics.push('pressure');
+        if (data.some(d => d.humidity !== undefined)) metrics.push('humidity');
+        return metrics;
+    }, [data]);
+    
+    const chartConfig = availableMetrics.reduce((acc, metric) => {
+        acc[metric] = chartConfigBase[metric];
+        return acc;
+    }, {} as ChartConfig);
+
+    if (availableMetrics.length === 0) {
+        return <div className="flex items-center justify-center h-[250px] text-muted-foreground">No chart data available.</div>
+    }
 
     return (
         <ChartContainer config={chartConfig} className="h-[250px] w-full">
@@ -35,7 +58,7 @@ export default function DeviceCharts({ data }: DeviceChartsProps) {
                     top: 5,
                     right: 20,
                     left: -10,
-                    bottom: 5,
+                    bottom: 20,
                 }}
             >
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -43,8 +66,20 @@ export default function DeviceCharts({ data }: DeviceChartsProps) {
                 <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip content={<ChartTooltipContent />} />
-                <Line yAxisId="left" type="monotone" dataKey="temperature" stroke={chartConfig.temperature.color} strokeWidth={2} dot={false} name={chartConfig.temperature.label} />
-                <Line yAxisId="right" type="monotone" dataKey="pressure" stroke={chartConfig.pressure.color} strokeWidth={2} dot={false} name={chartConfig.pressure.label} />
+                <Legend verticalAlign="bottom" height={30} />
+
+                {availableMetrics.map((metric, index) => (
+                    <Line 
+                        key={metric}
+                        yAxisId={index % 2 === 0 ? "left" : "right"} 
+                        type="monotone" 
+                        dataKey={metric} 
+                        stroke={chartConfig[metric]?.color} 
+                        strokeWidth={2} 
+                        dot={false} 
+                        name={chartConfig[metric]?.label} />
+                ))}
+
             </LineChart>
         </ChartContainer>
     )
