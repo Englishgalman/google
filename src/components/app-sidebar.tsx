@@ -9,6 +9,7 @@ import {
   Settings,
   LogOut,
   ChevronDown,
+  Globe,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -19,6 +20,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarTrigger,
+  SidebarSeparator,
 } from './ui/sidebar';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
@@ -30,12 +32,41 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/settings', icon: Settings, label: 'Settings' },
 ];
+
+function LanguageSwitcher() {
+  return (
+    <div className="p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
+      <Select defaultValue="en">
+        <SelectTrigger className="group-data-[collapsible=icon]:hidden">
+          <div className="flex items-center gap-2">
+            <Globe className="h-4 w-4" />
+            <SelectValue placeholder="Language" />
+          </div>
+        </SelectTrigger>
+         <SelectTrigger className="hidden h-8 w-8 group-data-[collapsible=icon]:flex items-center justify-center">
+             <Globe className="h-4 w-4" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="en">English</SelectItem>
+          <SelectItem value="ru">Русский</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -44,9 +75,9 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="md:hidden" asChild>
-            <SidebarTrigger />
-          </Button>
+          <SidebarTrigger asChild>
+             <Button variant="ghost" size="icon" className="md:hidden" />
+          </SidebarTrigger>
           <Factory className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
             EquipTrack
@@ -74,6 +105,8 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        <LanguageSwitcher />
+        <SidebarSeparator />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="justify-start w-full p-2 h-auto">
