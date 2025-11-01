@@ -33,13 +33,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Обзор' },
@@ -50,21 +43,22 @@ const navItems = [
 function LanguageSwitcher() {
   return (
     <div className="p-2 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-      <Select defaultValue="ru">
-        <SelectTrigger className="group-data-[collapsible=icon]:hidden">
-          <div className="flex items-center gap-2">
-            <Globe className="h-4 w-4" />
-            <SelectValue placeholder="Язык" />
-          </div>
-        </SelectTrigger>
-         <SelectTrigger className="hidden h-8 w-8 group-data-[collapsible=icon]:flex items-center justify-center">
-             <Globe className="h-4 w-4" />
-        </SelectTrigger>
-        <SelectContent side="top" sideOffset={4}>
-          <SelectItem value="en">English</SelectItem>
-          <SelectItem value="ru">Русский</SelectItem>
-        </SelectContent>
-      </Select>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="w-full justify-start group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:p-0">
+             <div className="flex items-center gap-2">
+                <Globe className="h-4 w-4" />
+                <span className="group-data-[collapsible=icon]:hidden">Русский</span>
+             </div>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="top" align="start" className="w-48 mb-2">
+          <DropdownMenuLabel>Выберите язык</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>English</DropdownMenuItem>
+          <DropdownMenuItem>Русский</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }
