@@ -75,9 +75,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <SidebarTrigger asChild>
-             <Button variant="ghost" size="icon" className="md:hidden" />
-          </SidebarTrigger>
+          <SidebarTrigger variant="ghost" size="icon" className="md:hidden" />
           <Factory className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
             EquipTrack
@@ -90,14 +88,13 @@ export function AppSidebar() {
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
-                asChild
+                as={Link}
+                href={item.href}
                 isActive={pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))}
                 tooltip={item.label}
               >
-                <Link href={item.href}>
-                  <item.icon />
-                  <span>{item.label}</span>
-                </Link>
+                <item.icon />
+                <span>{item.label}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
