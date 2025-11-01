@@ -11,54 +11,54 @@ export default function SettingsPage() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight">Settings</h2>
+        <h2 className="text-3xl font-bold tracking-tight">Настройки</h2>
         <p className="text-muted-foreground">
-          Manage your account and company settings.
+          Управление аккаунтом и настройками компании.
         </p>
       </div>
 
       <Tabs defaultValue="profile">
         <TabsList>
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="billing">Billing</TabsTrigger>
-          <TabsTrigger value="team">Team Settings</TabsTrigger>
+          <TabsTrigger value="profile">Профиль</TabsTrigger>
+          <TabsTrigger value="billing">Оплата</TabsTrigger>
+          <TabsTrigger value="team">Команда</TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
           <Card>
             <CardHeader>
-              <CardTitle>Profile</CardTitle>
+              <CardTitle>Профиль</CardTitle>
               <CardDescription>
-                This is where you'll manage your personal profile settings.
+                Здесь вы можете управлять настройками своего личного профиля.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p>Under construction.</p>
+              <p>В разработке.</p>
             </CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="billing">
           <Card>
             <CardHeader>
-              <CardTitle>Billing</CardTitle>
+              <CardTitle>Оплата</CardTitle>
               <CardDescription>
-                Manage your subscription and view billing history.
+                Управляйте своей подпиской и просматривайте историю платежей.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p>Under construction.</p>
+              <p>В разработке.</p>
             </CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="team">
           <Card>
             <CardHeader>
-              <CardTitle>Team Settings</CardTitle>
+              <CardTitle>Настройки команды</CardTitle>
               <CardDescription>
-                Manage team members and their roles.
+                Управляйте членами команды и их ролями.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p>Under construction.</p>
+              <p>В разработке.</p>
             </CardContent>
           </Card>
         </TabsContent>

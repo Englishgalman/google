@@ -27,21 +27,21 @@ export function LoginForm() {
       </div>
       <div className="grid gap-2">
         <div className="flex items-center">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">Пароль</Label>
           <a
             href="#"
             className="ml-auto inline-block text-sm underline"
           >
-            Forgot your password?
+            Забыли пароль?
           </a>
         </div>
         <Input id="password" type="password" required defaultValue="password" />
       </div>
       <Button type="submit" className="w-full">
-        Login
+        Войти
       </Button>
       <Button variant="outline" className="w-full">
-        Login with Google
+        Войти с помощью Google
       </Button>
     </form>
   );

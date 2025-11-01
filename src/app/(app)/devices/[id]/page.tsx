@@ -51,36 +51,36 @@ export default function DeviceDetailPage({ params }: { params: { id: string } })
         {temperature !== undefined && (
           <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Temperature</CardTitle>
+                  <CardTitle className="text-sm font-medium">Температура</CardTitle>
                   <Thermometer className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
                   <div className="text-2xl font-bold">{temperature.toFixed(1)} °C</div>
-                  <p className="text-xs text-muted-foreground">Last updated {new Date(device.lastReading.timestamp).toLocaleTimeString()}</p>
+                  <p className="text-xs text-muted-foreground">Обновлено {new Date(device.lastReading.timestamp).toLocaleTimeString()}</p>
               </CardContent>
           </Card>
         )}
         {pressure !== undefined && (
           <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Pressure</CardTitle>
+                  <CardTitle className="text-sm font-medium">Давление</CardTitle>
                   <Gauge className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
                   <div className="text-2xl font-bold">{pressure} hPa</div>
-                   <p className="text-xs text-muted-foreground">Stable reading</p>
+                   <p className="text-xs text-muted-foreground">Стабильные показания</p>
               </CardContent>
           </Card>
         )}
         {humidity !== undefined && (
           <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Humidity</CardTitle>
+                  <CardTitle className="text-sm font-medium">Влажность</CardTitle>
                   <Droplets className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
                   <div className="text-2xl font-bold">{humidity.toFixed(1)} %</div>
-                  <p className="text-xs text-muted-foreground">Within normal range</p>
+                  <p className="text-xs text-muted-foreground">В пределах нормы</p>
               </CardContent>
           </Card>
         )}
@@ -89,8 +89,8 @@ export default function DeviceDetailPage({ params }: { params: { id: string } })
       <div className="grid gap-4 lg:grid-cols-5">
         <Card className="lg:col-span-3">
             <CardHeader>
-                <CardTitle>Sensor Data History</CardTitle>
-                <CardDescription>Visual representation of available sensor data over time.</CardDescription>
+                <CardTitle>История данных</CardTitle>
+                <CardDescription>Графики показаний датчиков за определенный период.</CardDescription>
             </CardHeader>
             <CardContent>
                 <DeviceCharts data={sensorData} />
@@ -98,8 +98,8 @@ export default function DeviceDetailPage({ params }: { params: { id: string } })
         </Card>
         <Card className="lg:col-span-2">
             <CardHeader>
-                <CardTitle>Predictive Insights</CardTitle>
-                <CardDescription>AI-powered analysis of potential issues.</CardDescription>
+                <CardTitle>Прогнозы и аналитика</CardTitle>
+                <CardDescription>Анализ потенциальных проблем на основе ИИ.</CardDescription>
             </CardHeader>
             <CardContent>
                 <PredictiveInsights device={device} sensorData={sensorData} />
@@ -109,8 +109,8 @@ export default function DeviceDetailPage({ params }: { params: { id: string } })
 
        <Card>
             <CardHeader>
-                <CardTitle>Recent Data Points</CardTitle>
-                <CardDescription>Raw data from the last few readings.</CardDescription>
+                <CardTitle>Последние данные</CardTitle>
+                <CardDescription>Необработанные данные с последних нескольких чтений.</CardDescription>
             </CardHeader>
             <CardContent>
                 <DeviceDataTable data={sensorData} />

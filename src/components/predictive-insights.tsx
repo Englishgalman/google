@@ -31,11 +31,11 @@ export default function PredictiveInsights({ device, sensorData }: PredictiveIns
             const result = await getPredictiveInsights({ equipmentData: JSON.stringify(dataToAnalyze, null, 2) });
             setInsight(result.summary);
         } catch (e) {
-            const errorMessage = "Failed to generate insights. Please try again."
+            const errorMessage = "Не удалось сгенерировать аналитику. Пожалуйста, попробуйте еще раз."
             setError(errorMessage)
             toast({
               variant: "destructive",
-              title: "Analysis Failed",
+              title: "Ошибка анализа",
               description: errorMessage,
             })
             console.error(e)
@@ -52,18 +52,18 @@ export default function PredictiveInsights({ device, sensorData }: PredictiveIns
                 ) : (
                     <Wand2 className="mr-2 h-4 w-4" />
                 )}
-                Analyze Equipment
+                Анализировать
             </Button>
             {insight && (
                 <Alert>
                     <Wand2 className="h-4 w-4" />
-                    <AlertTitle>AI Summary</AlertTitle>
+                    <AlertTitle>Сводка ИИ</AlertTitle>
                     <AlertDescription>{insight}</AlertDescription>
                 </Alert>
             )}
              {!insight && !loading && !error && (
                 <div className="text-center text-sm text-muted-foreground py-4">
-                    Click the button to generate an AI-powered summary of potential issues.
+                    Нажмите кнопку, чтобы сгенерировать сводку потенциальных проблем на основе ИИ.
                 </div>
             )}
         </div>

@@ -11,8 +11,8 @@ export default function MapPage() {
     return (
         <div className="flex-1 flex flex-col h-full">
             <header className="bg-background border-b p-4">
-                <h1 className="text-xl font-semibold">Live Device Map</h1>
-                <p className="text-sm text-muted-foreground">Showing all devices for {company?.name}</p>
+                <h1 className="text-xl font-semibold">Карта устройств</h1>
+                <p className="text-sm text-muted-foreground">Отображение всех устройств для {company?.name}</p>
             </header>
             <main className="flex-1">
                 <DeviceMap devices={devices} />

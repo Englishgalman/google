@@ -16,14 +16,14 @@ export default function LoginPage() {
               <h1 className="text-3xl font-bold">EquipTrack</h1>
             </div>
             <p className="text-balance text-muted-foreground">
-              Enter your credentials to access your dashboard
+              Введите свои учетные данные для доступа к панели управления
             </p>
           </div>
           <LoginForm />
           <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{' '}
+            Нет аккаунта?{' '}
             <a href="#" className="underline">
-              Sign up
+              Зарегистрироваться
             </a>
           </div>
         </div>
