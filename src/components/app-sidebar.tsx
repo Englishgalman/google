@@ -44,7 +44,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="md:hidden">
+          <Button variant="ghost" size="icon" className="md:hidden" asChild>
             <SidebarTrigger />
           </Button>
           <Factory className="h-6 w-6 text-primary" />
