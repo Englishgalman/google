@@ -77,6 +77,10 @@ export const devices: Device[] = [
 
 export const getDeviceById = (id: string): Device | undefined => devices.find(d => d.id === id);
 
+// NOTE: This is an insecure way to filter data and is for prototyping only.
+// In a real application, this filtering would be enforced by Firestore Security Rules on the server.
+// For example: `allow read: if request.auth.token.companyId == resource.data.companyId;`
+// This ensures that a user from one company can never access data from another.
 export const getDevicesByCompany = (companyId: string): Device[] => devices.filter(d => d.companyId === companyId);
 
 // Generate mock time-series data for a device
