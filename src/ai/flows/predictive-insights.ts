@@ -18,7 +18,7 @@ const PredictiveInsightsInputSchema = z.object({
     .describe(
       'JSON string containing data about the equipment, including its status, performance metrics, and any recent issues.'
     ),
-  language: z.string().optional().describe('The language for the AI to respond in, e.g., "ru-RU".'),
+  language: z.string().describe('The language for the AI to respond in, e.g., "ru-RU".'),
 });
 export type PredictiveInsightsInput = z.infer<typeof PredictiveInsightsInputSchema>;
 
