@@ -41,10 +41,16 @@ const predictiveInsightsPrompt = ai.definePrompt({
   name: 'predictiveInsightsPrompt',
   input: {schema: PredictiveInsightsInputSchema},
   output: {schema: PredictiveInsightsOutputSchema},
-  prompt: `You are an AI assistant that analyzes equipment data to identify potential issues.
+  prompt: `You are an expert industrial maintenance engineer tasked with analyzing real-time sensor data from a piece of equipment. Your goal is to identify potential issues, predict failures, and recommend preventative actions.
 
-  Analyze the following equipment data and provide a summary of any potential problems or risks.
+  Analyze the following equipment data. Pay close attention to trends, anomalies, and values that deviate from typical operational ranges (e.g., unusually high temperatures, pressure drops, etc.).
   
+  Based on your analysis, provide a concise but insightful summary. 
+  - If everything is normal, state that and explain why the readings are considered healthy.
+  - If you detect a potential issue or risk, clearly describe the problem, explain the potential consequences, and suggest specific, actionable maintenance steps for a dispatcher to take.
+  
+  Your tone should be professional but easy for a non-engineer dispatcher to understand.
+
   Respond in the following language: {{{language}}}.
 
   Equipment Data: {{{equipmentData}}}
