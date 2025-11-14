@@ -141,7 +141,7 @@ export function MaintenanceClientPage({ tasks }: MaintenanceClientPageProps) {
                             <TableRow key={task.id}>
                                 <TableCell className="font-medium">{devices.find(d => d.id === task.deviceId)?.name ?? 'N/A'}</TableCell>
                                 <TableCell>{task.description}</TableCell>
-                                <TableCell>{new Date(task.scheduledDate).toLocaleDateString()}</TableCell>
+                                <TableCell>{new Date(task.scheduledDate).toLocaleDateString('ru-RU')}</TableCell>
                                 <TableCell>
                                     <Badge variant={getStatusVariant(task.status)}>{task.status}</Badge>
                                 </TableCell>

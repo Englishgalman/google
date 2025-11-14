@@ -142,7 +142,7 @@ export default function DashboardPage() {
                       {device.lastReading.humidity ? ' %' : ''}
                     </TableCell>
                     <TableCell className="text-right">
-                      {new Date(device.lastReading.timestamp).toLocaleTimeString()}
+                      {new Date(device.lastReading.timestamp).toLocaleTimeString('ru-RU')}
                     </TableCell>
                      <TableCell className="text-right">
                         <Button asChild variant="ghost" size="sm">

@@ -56,7 +56,7 @@ export default function DeviceDetailPage({ params }: { params: { id: string } })
               </CardHeader>
               <CardContent>
                   <div className="text-2xl font-bold">{temperature.toFixed(1)} °C</div>
-                  <p className="text-xs text-muted-foreground">Обновлено {new Date(device.lastReading.timestamp).toLocaleTimeString()}</p>
+                  <p className="text-xs text-muted-foreground">Обновлено {new Date(device.lastReading.timestamp).toLocaleTimeString('ru-RU')}</p>
               </CardContent>
           </Card>
         )}

@@ -26,7 +26,7 @@ const chartConfigBase = {
 
 export default function DeviceCharts({ data }: DeviceChartsProps) {
     const chartData = data.map(d => ({
-        time: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit'}),
+        time: new Date(d.timestamp).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit'}),
         temperature: d.temperature,
         pressure: d.pressure,
         humidity: d.humidity

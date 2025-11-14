@@ -17,7 +17,7 @@ export default function DeviceDataTable({ data }: DeviceDataTableProps) {
     const recentData = [...data].reverse().slice(0, 10)
     
     if (recentData.length === 0) {
-        return <p className="text-muted-foreground">No recent data available.</p>
+        return <p className="text-muted-foreground">Нет доступных свежих данных.</p>
     }
     
     // Check which columns to display
@@ -29,16 +29,16 @@ export default function DeviceDataTable({ data }: DeviceDataTableProps) {
         <Table>
             <TableHeader>
                 <TableRow>
-                    <TableHead>Timestamp</TableHead>
-                    {hasTemperature && <TableHead className="text-right">Temperature (°C)</TableHead>}
-                    {hasPressure && <TableHead className="text-right">Pressure (hPa)</TableHead>}
-                    {hasHumidity && <TableHead className="text-right">Humidity (%)</TableHead>}
+                    <TableHead>Время</TableHead>
+                    {hasTemperature && <TableHead className="text-right">Температура (°C)</TableHead>}
+                    {hasPressure && <TableHead className="text-right">Давление (гПа)</TableHead>}
+                    {hasHumidity && <TableHead className="text-right">Влажность (%)</TableHead>}
                 </TableRow>
             </TableHeader>
             <TableBody>
                 {recentData.map((d) => (
                     <TableRow key={d.timestamp}>
-                        <TableCell className="font-medium">{new Date(d.timestamp).toLocaleString()}</TableCell>
+                        <TableCell className="font-medium">{new Date(d.timestamp).toLocaleString('ru-RU')}</TableCell>
                         {hasTemperature && <TableCell className="text-right">{d.temperature?.toFixed(2) ?? 'N/A'}</TableCell>}
                         {hasPressure && <TableCell className="text-right">{d.pressure?.toFixed(2) ?? 'N/A'}</TableCell>}
                         {hasHumidity && <TableCell className="text-right">{d.humidity?.toFixed(2) ?? 'N/A'}</TableCell>}

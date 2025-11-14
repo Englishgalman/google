@@ -45,11 +45,11 @@ export function DatePickerWithRange({
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, "LLL dd, y", { locale: ru })} -{" "}
-                  {format(date.to, "LLL dd, y", { locale: ru })}
+                  {format(date.from, "dd.MM.y", { locale: ru })} -{" "}
+                  {format(date.to, "dd.MM.y", { locale: ru })}
                 </>
               ) : (
-                format(date.from, "LLL dd, y", { locale: ru })
+                format(date.from, "dd.MM.y", { locale: ru })
               )
             ) : (
               <span>Выберите дату</span>
