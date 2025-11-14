@@ -1,4 +1,4 @@
-import type { Device, SensorDataPoint, Company } from './types';
+import type { Device, SensorDataPoint, Company, MaintenanceTask } from './types';
 
 export const companies: Company[] = [
   { id: 'acme-corp', name: 'Acme Corporation' },
@@ -72,6 +72,56 @@ export const devices: Device[] = [
     },
   },
 ];
+
+const maintenanceTasks: MaintenanceTask[] = [
+  {
+    id: 'TASK001',
+    deviceId: 'DEV001',
+    companyId: 'acme-corp',
+    description: 'Ежеквартальная проверка насоса',
+    scheduledDate: new Date(Date.now() - 1000 * 60 * 60 * 24 * 10).toISOString(),
+    status: 'Выполнено',
+    assignee: 'Иван Петров'
+  },
+  {
+    id: 'TASK002',
+    deviceId: 'DEV003',
+    companyId: 'acme-corp',
+    description: 'Замена фильтра HVAC',
+    scheduledDate: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
+    status: 'Просрочено',
+    assignee: 'Сергей Сидоров'
+  },
+  {
+    id: 'TASK003',
+    deviceId: 'DEV002',
+    companyId: 'acme-corp',
+    description: 'Калибровка датчика уровня',
+    scheduledDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7).toISOString(),
+    status: 'Запланировано',
+    assignee: 'Анна Кузнецова'
+  },
+    {
+    id: 'TASK004',
+    deviceId: 'DEV001',
+    companyId: 'acme-corp',
+    description: 'Проверка герметичности клапанов',
+    scheduledDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 14).toISOString(),
+    status: 'Запланировано',
+    assignee: 'Иван Петров'
+  },
+  {
+    id: 'TASK005',
+    deviceId: 'DEV005',
+    companyId: 'globex-inc',
+    description: 'Проверка бурового оборудования',
+    scheduledDate: new Date().toISOString(),
+    status: 'В процессе',
+    assignee: 'John Smith'
+  },
+];
+
+export const getMaintenanceTasks = (companyId: string): MaintenanceTask[] => maintenanceTasks.filter(t => t.companyId === companyId);
 
 export const getDeviceById = (id: string): Device | undefined => devices.find(d => d.id === id);
 

@@ -27,3 +27,13 @@ export type Company = {
   id: string;
   name: string;
 };
+
+export type MaintenanceTask = {
+    id: string;
+    deviceId: string;
+    companyId: string;
+    description: string;
+    scheduledDate: string;
+    status: 'Запланировано' | 'В процессе' | 'Выполнено' | 'Просрочено';
+    assignee?: string;
+};
