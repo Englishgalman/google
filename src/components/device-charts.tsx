@@ -11,15 +11,15 @@ interface DeviceChartsProps {
 
 const chartConfigBase = {
   temperature: {
-    label: "Temp (°C)",
+    label: "Темп. (°C)",
     color: "hsl(var(--chart-1))",
   },
   pressure: {
-    label: "Pressure (hPa)",
+    label: "Давление (гПа)",
     color: "hsl(var(--chart-2))",
   },
   humidity: {
-    label: "Humidity (%)",
+    label: "Влажность (%)",
     color: "hsl(var(--chart-3))",
   },
 } satisfies ChartConfig
@@ -46,7 +46,7 @@ export default function DeviceCharts({ data }: DeviceChartsProps) {
     }, {} as ChartConfig);
 
     if (availableMetrics.length === 0) {
-        return <div className="flex items-center justify-center h-[250px] text-muted-foreground">No chart data available.</div>
+        return <div className="flex items-center justify-center h-[250px] text-muted-foreground">Нет данных для отображения.</div>
     }
 
     return (

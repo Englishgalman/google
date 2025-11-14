@@ -8,7 +8,7 @@ export const companies: Company[] = [
 export const devices: Device[] = [
   {
     id: 'DEV001',
-    name: 'Main Pumping Station',
+    name: 'Главная насосная станция',
     companyId: 'acme-corp',
     status: 'online',
     location: { lat: 40.7128, lng: -74.0060 }, // New York
@@ -22,7 +22,7 @@ export const devices: Device[] = [
   },
   {
     id: 'DEV002',
-    name: 'Reservoir Level Monitor',
+    name: 'Датчик уровня в резервуаре',
     companyId: 'acme-corp',
     status: 'online',
     location: { lat: 40.7580, lng: -73.9855 }, // Times Square
@@ -35,7 +35,7 @@ export const devices: Device[] = [
   },
   {
     id: 'DEV003',
-    name: 'West Wing HVAC',
+    name: 'ОВКВ Западного крыла',
     companyId: 'acme-corp',
     status: 'error',
     location: { lat: 40.6892, lng: -74.0445 }, // Statue of Liberty
@@ -49,7 +49,7 @@ export const devices: Device[] = [
   },
   {
     id: 'DEV004',
-    name: 'Factory Floor Gateway',
+    name: 'Шлюз производственного цеха',
     companyId: 'globex-inc',
     status: 'offline',
     location: { lat: 34.0522, lng: -118.2437 }, // Los Angeles
@@ -60,7 +60,7 @@ export const devices: Device[] = [
   },
   {
     id: 'DEV005',
-    name: 'Drilling Site Alpha',
+    name: 'Буровая площадка Альфа',
     companyId: 'globex-inc',
     status: 'online',
     location: { lat: 34.1522, lng: -118.4437 }, // Near LA
