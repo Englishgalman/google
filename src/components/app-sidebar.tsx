@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Globe,
   PanelLeft,
+  Wrench,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -37,6 +38,7 @@ import {
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Обзор' },
   { href: '/map', icon: Map, label: 'Карта' },
+  { href: '/maintenance', icon: Wrench, label: 'Обслуживание' },
   { href: '/settings', icon: Settings, label: 'Настройки' },
 ];
 
