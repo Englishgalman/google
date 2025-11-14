@@ -10,11 +10,11 @@ import type { Device } from '@/lib/types';
 
 function getStatusBadgeVariant(status: Device['status']): 'default' | 'secondary' | 'destructive' {
     switch (status) {
-        case 'online':
+        case 'в сети':
             return 'default';
-        case 'offline':
+        case 'не в сети':
             return 'secondary';
-        case 'error':
+        case 'ошибка':
             return 'destructive';
     }
 }

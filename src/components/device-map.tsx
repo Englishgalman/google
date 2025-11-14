@@ -10,11 +10,11 @@ interface DeviceMapProps {
 
 function getStatusColor(status: Device['status']) {
   switch (status) {
-    case 'online':
+    case 'в сети':
       return 'green';
-    case 'offline':
+    case 'не в сети':
       return 'gray';
-    case 'error':
+    case 'ошибка':
       return 'red';
   }
 }

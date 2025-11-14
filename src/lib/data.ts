@@ -1,4 +1,5 @@
 import type { Device, SensorDataPoint, Company, MaintenanceTask } from './types';
+import { ru } from 'date-fns/locale';
 
 export const companies: Company[] = [
   { id: 'acme-corp', name: 'Acme Corporation' },
@@ -10,7 +11,7 @@ export const devices: Device[] = [
     id: 'DEV001',
     name: 'Главная насосная станция',
     companyId: 'acme-corp',
-    status: 'online',
+    status: 'в сети',
     location: { lat: 40.7128, lng: -74.0060 }, // New York
     type: 'Sensor',
     lastReading: {
@@ -24,7 +25,7 @@ export const devices: Device[] = [
     id: 'DEV002',
     name: 'Датчик уровня в резервуаре',
     companyId: 'acme-corp',
-    status: 'online',
+    status: 'в сети',
     location: { lat: 40.7580, lng: -73.9855 }, // Times Square
     type: 'Sensor',
     lastReading: {
@@ -37,7 +38,7 @@ export const devices: Device[] = [
     id: 'DEV003',
     name: 'ОВКВ Западного крыла',
     companyId: 'acme-corp',
-    status: 'error',
+    status: 'ошибка',
     location: { lat: 40.6892, lng: -74.0445 }, // Statue of Liberty
     type: 'Actuator',
     lastReading: {
@@ -51,7 +52,7 @@ export const devices: Device[] = [
     id: 'DEV004',
     name: 'Шлюз производственного цеха',
     companyId: 'globex-inc',
-    status: 'offline',
+    status: 'не в сети',
     location: { lat: 34.0522, lng: -118.2437 }, // Los Angeles
     type: 'Gateway',
     lastReading: {
@@ -62,7 +63,7 @@ export const devices: Device[] = [
     id: 'DEV005',
     name: 'Буровая площадка Альфа',
     companyId: 'globex-inc',
-    status: 'online',
+    status: 'в сети',
     location: { lat: 34.1522, lng: -118.4437 }, // Near LA
     type: 'Sensor',
     lastReading: {

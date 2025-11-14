@@ -21,11 +21,11 @@ import {
 
 function getStatusColor(status: Device['status']) {
   switch (status) {
-    case 'online':
+    case 'в сети':
       return 'bg-green-500';
-    case 'offline':
+    case 'не в сети':
       return 'bg-gray-500';
-    case 'error':
+    case 'ошибка':
       return 'bg-red-500';
   }
 }
@@ -63,7 +63,7 @@ export default function DashboardPage() {
              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.85a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/></svg>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'online').length}</div>
+            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'в сети').length}</div>
             <p className="text-xs text-muted-foreground">
               В данный момент онлайн
             </p>
@@ -75,7 +75,7 @@ export default function DashboardPage() {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'error').length}</div>
+            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'ошибка').length}</div>
              <p className="text-xs text-muted-foreground">
               Устройства с ошибками
             </p>
@@ -84,10 +84,10 @@ export default function DashboardPage() {
          <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Не в сети</CardTitle>
-            <svg xmlns="http://www,w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M2.5 2.5l19 19"/><path d="M12 20h.01"/><path d="M8.53 16.47a5 5 0 0 1 7.07 0"/><path d="M5 12.85a10 10 0 0 1 1.17-2.02M19.83 10.8a15 15 0 0 1-2.22 2.05"/><path d="M2 8.82a15 15 0 0 1 6.13-3.67M19.94 5.2a15 15 0 0 1 .06 3.62"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M2.5 2.5l19 19"/><path d="M12 20h.01"/><path d="M8.53 16.47a5 5 0 0 1 7.07 0"/><path d="M5 12.85a10 10 0 0 1 1.17-2.02M19.83 10.8a15 15 0 0 1-2.22 2.05"/><path d="M2 8.82a15 15 0 0 1 6.13-3.67M19.94 5.2a15 15 0 0 1 .06 3.62"/></svg>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'offline').length}</div>
+            <div className="text-2xl font-bold">{devices.filter(d => d.status === 'не в сети').length}</div>
              <p className="text-xs text-muted-foreground">
               Не в сети более 1 часа
             </p>

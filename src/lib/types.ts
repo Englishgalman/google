@@ -2,7 +2,7 @@ export type Device = {
   id: string;
   name: string;
   companyId: string;
-  status: 'online' | 'offline' | 'error';
+  status: 'в сети' | 'не в сети' | 'ошибка';
   location: {
     lat: number;
     lng: number;
